@@ -40,6 +40,13 @@ export OP_ACCOUNT="canals.1password.com"
 # 16.7s -> 10.5s. Callers that set NX_DAEMON themselves (exp `dev check`) win.
 export NX_DAEMON="${NX_DAEMON:-true}"
 
+# Linked Git worktrees share the Nx cache index. Separate clones keep their own.
+export NX_CACHE_DIRECTORY="${NX_CACHE_DIRECTORY:-/opt/p/nx/cache}"
+export NX_MAX_CACHE_SIZE="${NX_MAX_CACHE_SIZE:-4GB}"
+
+# Only SWC integrations that map this variable to cacheRoot use the shared plugin cache.
+export SWC_CACHE_DIRECTORY="${SWC_CACHE_DIRECTORY:-/opt/p/swc/cache}"
+
 # Put mise shims ahead of everything (notably /opt/homebrew/bin) so tools
 # pinned by a project's .mise.toml resolve correctly in non-interactive,
 # non-login shells — e.g. Claude Code/Codex agent Bash calls, which read only

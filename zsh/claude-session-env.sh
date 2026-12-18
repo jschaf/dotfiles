@@ -11,3 +11,6 @@ case "$PATH" in
 "$HOME/.local/share/mise/shims:"*) ;;
 *) export PATH="$HOME/.local/share/mise/shims:$PATH" ;;
 esac
+
+# Only SWC integrations that map this variable to cacheRoot use the shared plugin cache.
+export SWC_CACHE_DIRECTORY="${SWC_CACHE_DIRECTORY:-/opt/p/swc/cache}"
